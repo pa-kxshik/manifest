@@ -14,7 +14,7 @@
     <project path="hardware/qcom/gps" name="AOSPA/android_hardware_qcom_gps" remote="aospa" revision="calcite-legacy-component" />
     <project path="hardware/qcom/media" name="AOSPA/android_hardware_qcom_media" remote="aospa" revision="calcite-888" />
     <remove-project name="AOSPA/android_hardware_qcom_thermal" />
-    <project path="vendor/qcom/opensource/thermal-hal" name="AOSPA/android_hardware_qcom_thermal" remote="aospa" revision="calcite-legacy" />
+    <project path="vendor/qcom/opensource/thermal-hal" name="android_hardware_qcom_thermal" remote="pa-kxshik" revision="calcite-legacy" />
 
     <!-- Xiaomi HALs: sensors, IR, vibrator, IFAA, telephony stub -->
     <project path="hardware/xiaomi" name="AOSPA/android_hardware_xiaomi" remote="aospa" revision="calcite" />

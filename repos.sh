@@ -9,7 +9,7 @@ REPOS=(
   "$AOSPA/android_hardware_qcom_display.git|hardware/qcom/display|calcite-888"
   "$AOSPA/android_hardware_qcom_gps.git|hardware/qcom/gps|calcite-legacy-component"
   "$AOSPA/android_hardware_qcom_media.git|hardware/qcom/media|calcite-888"
-  "$AOSPA/android_hardware_qcom_thermal.git|vendor/qcom/opensource/thermal-hal|calcite-legacy"
+  "$KXSHIK/android_hardware_qcom_thermal.git|vendor/qcom/opensource/thermal-hal|calcite-legacy"
 
   # Xiaomi HALs and NXP NFC HAL
   "$AOSPA/android_hardware_xiaomi.git|hardware/xiaomi|calcite"
