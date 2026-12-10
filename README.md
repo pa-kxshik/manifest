@@ -13,8 +13,14 @@ and an inline kernel based on LineageOS/android_kernel_qcom_sm8350.
 | `hardware/qcom/gps` | AOSPA/android_hardware_qcom_gps | `calcite-legacy-component` |
 | `hardware/qcom/media` | AOSPA/android_hardware_qcom_media | `calcite-888` |
 | `vendor/qcom/opensource/thermal-hal` | AOSPA/android_hardware_qcom_thermal | `calcite-legacy` |
+| `hardware/xiaomi` | AOSPA/android_hardware_xiaomi | `calcite` |
+| `vendor/nxp/opensource/halimpl` | AOSPA/android_vendor_nxp_opensource_halimpl | `vauxite-SN100X-legacy` |
+| `vendor/nxp/opensource/hidlimpl` | AOSPA/android_vendor_nxp_opensource_hidlimpl | `vauxite-SN100X-legacy` |
+| `vendor/xiaomi/camera` | [pa-kxshik/proprietary_vendor_xiaomi_camera](https://github.com/pa-kxshik/proprietary_vendor_xiaomi_camera) | `calcite` |
+| `vendor/sony/dolby` | [pa-kxshik/proprietary_vendor_sony_dolby](https://github.com/pa-kxshik/proprietary_vendor_sony_dolby) | `calcite` |
+| `packages/apps/LunarisDolby` | [pa-kxshik/android_packages_apps_LunarisDolby](https://github.com/pa-kxshik/android_packages_apps_LunarisDolby) | `calcite` |
 
-The HAL branches are AOSPA's own, as listed in
+The Qualcomm HAL branches are AOSPA's own, as listed in
 `vendor/aospa/products/platforms/lahaina.xml`.
 
 ---
@@ -33,7 +39,12 @@ rm -rf device/xiaomi/sm8350-common device/xiaomi/vili-kernel \
 ```
 
 `hardware/qcom/bootctrl` comes back from AOSPA's own manifest on the next
-`repo sync`.
+`repo sync`; `hardware/xiaomi`, `vendor/xiaomi/camera`, `vendor/sony/dolby` and
+`packages/apps/LunarisDolby` come back from this manifest.
+
+`vendor/xiaomi/camera/vendorsetup.sh` applies two `frameworks/base` patches for
+MIUI Camera on every `. build/envsetup.sh`; `repo sync` drops them and the next
+envsetup puts them back.
 
 ---
 

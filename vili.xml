@@ -7,9 +7,6 @@
     <remote name="pa-kxshik"
             fetch="https://github.com/pa-kxshik"
             revision="calcite" />
-    <remote name="pa-vili"
-            fetch="https://github.com/pa-vili"
-            revision="calcite" />
 
     <!-- Lahaina platform HALs (vendor/aospa/products/platforms/lahaina.xml) -->
     <project path="vendor/qcom/opensource/audio-hal/primary-hal" name="AOSPA/android_hardware_qcom_audio" remote="aospa" revision="calcite-888" />
@@ -19,12 +16,21 @@
     <remove-project name="AOSPA/android_hardware_qcom_thermal" />
     <project path="vendor/qcom/opensource/thermal-hal" name="AOSPA/android_hardware_qcom_thermal" remote="aospa" revision="calcite-legacy" />
 
-    <!-- Xiaomi HALs: sensors, IR, vibrator effects, IFAA, telephony stub -->
-    <project path="hardware/xiaomi" name="android_hardware_xiaomi" remote="pa-vili" />
+    <!-- Xiaomi HALs: sensors, IR, vibrator, IFAA, telephony stub -->
+    <project path="hardware/xiaomi" name="AOSPA/android_hardware_xiaomi" remote="aospa" revision="calcite" />
 
-    <!-- NXP NFC HAL -->
-    <project path="vendor/nxp/opensource/halimpl" name="android_vendor_nxp_opensource_halimpl" remote="pa-vili" revision="vauxite-SN100X-legacy" />
-    <project path="vendor/nxp/opensource/hidlimpl" name="android_vendor_nxp_opensource_hidlimpl" remote="pa-vili" revision="vauxite-SN100X-legacy" />
+    <!-- NXP NFC HAL: vili's SN100U needs the SN100X legacy HAL instead of CLO's -->
+    <remove-project name="platform/vendor/nxp/opensource/halimpl" />
+    <remove-project name="platform/vendor/nxp/opensource/hidlimpl" />
+    <project path="vendor/nxp/opensource/halimpl" name="AOSPA/android_vendor_nxp_opensource_halimpl" remote="aospa" revision="vauxite-SN100X-legacy" />
+    <project path="vendor/nxp/opensource/hidlimpl" name="AOSPA/android_vendor_nxp_opensource_hidlimpl" remote="aospa" revision="vauxite-SN100X-legacy" />
+
+    <!-- MIUI Camera -->
+    <project path="vendor/xiaomi/camera" name="proprietary_vendor_xiaomi_camera" remote="pa-kxshik" clone-depth="1" />
+
+    <!-- Dolby -->
+    <project path="vendor/sony/dolby" name="proprietary_vendor_sony_dolby" remote="pa-kxshik" />
+    <project path="packages/apps/LunarisDolby" name="android_packages_apps_LunarisDolby" remote="pa-kxshik" />
 
     <!-- vili -->
     <project path="device/xiaomi/vili" name="device_xiaomi_vili" remote="pa-kxshik" />
