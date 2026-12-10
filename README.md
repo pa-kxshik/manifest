@@ -110,3 +110,27 @@ fastboot flash vendor_boot out/target/product/vili/vendor_boot.img
 fastboot flash dtbo out/target/product/vili/dtbo.img
 fastboot reboot
 ```
+
+---
+
+## Standalone kernel (AnyKernel3 zip)
+
+`build_vili_kernel.sh` builds the kernel outside the ROM tree and packages it
+as a flashable AnyKernel3 zip. It clones everything it needs (kernel with
+submodules, clang r563880c, AnyKernel3) into `./vili-kernel-work`, asks which
+kernel branch to build, and writes the zip to `vili-kernel-work/dist/`.
+
+```bash
+sudo apt install git make bc bison flex python3 zip curl tar perl cpio rsync libssl-dev libelf-dev
+./build_vili_kernel.sh                 # pick a branch from the menu
+./build_vili_kernel.sh -b calcite-su   # or name it
+./build_vili_kernel.sh -p              # repackage the last build only
+```
+
+Set `CLANG_DIR` to an existing `clang-r563880c` (for example the one in an
+AOSPA tree's `prebuilts/clang/host/linux-x86`) to skip the clang download.
+See `./build_vili_kernel.sh --help` for all options.
+
+Flash the zip from recovery only. It replaces boot (kernel only, the ramdisk is
+kept), the dtb and `msm_drm.ko` in vendor_boot, dtbo, and the modules in
+`/vendor/lib/modules`. Back up those partitions first.
