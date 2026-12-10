@@ -7,6 +7,9 @@
     <remote name="pa-kxshik"
             fetch="https://github.com/pa-kxshik"
             revision="calcite" />
+    <remote name="pa-vili"
+            fetch="https://github.com/pa-vili"
+            revision="calcite" />
 
     <!-- Lahaina platform HALs (vendor/aospa/products/platforms/lahaina.xml) -->
     <project path="vendor/qcom/opensource/audio-hal/primary-hal" name="AOSPA/android_hardware_qcom_audio" remote="aospa" revision="calcite-888" />
@@ -15,6 +18,13 @@
     <project path="hardware/qcom/media" name="AOSPA/android_hardware_qcom_media" remote="aospa" revision="calcite-888" />
     <remove-project name="AOSPA/android_hardware_qcom_thermal" />
     <project path="vendor/qcom/opensource/thermal-hal" name="AOSPA/android_hardware_qcom_thermal" remote="aospa" revision="calcite-legacy" />
+
+    <!-- Xiaomi HALs: sensors, IR, vibrator effects, IFAA, telephony stub -->
+    <project path="hardware/xiaomi" name="android_hardware_xiaomi" remote="pa-vili" />
+
+    <!-- NXP NFC HAL -->
+    <project path="vendor/nxp/opensource/halimpl" name="android_vendor_nxp_opensource_halimpl" remote="pa-vili" revision="vauxite-SN100X-legacy" />
+    <project path="vendor/nxp/opensource/hidlimpl" name="android_vendor_nxp_opensource_hidlimpl" remote="pa-vili" revision="vauxite-SN100X-legacy" />
 
     <!-- vili -->
     <project path="device/xiaomi/vili" name="device_xiaomi_vili" remote="pa-kxshik" />
