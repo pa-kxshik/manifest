@@ -144,7 +144,12 @@ elif [ $SYNC = 1 ]; then
 fi
 
 # --------------------------------------------------------------------- build
-MAKE=(make -C "$KDIR" O="$OUT" ARCH=arm64 LLVM=1 LLVM_IAS=1
+# KernelSU (BakaSU) branches get "-bksu" in the kernel release, so uname -r,
+# the AnyKernel3 string and the zip name show it.
+LOCALVER=
+case $BRANCH in *-su) LOCALVER=-bksu ;; esac
+
+MAKE=(make -C "$KDIR" O="$OUT" ARCH=arm64 LLVM=1 LLVM_IAS=1 LOCALVERSION="$LOCALVER"
       CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_COMPAT=arm-linux-gnueabi-
       -j"$(nproc --all)")
 
@@ -167,7 +172,7 @@ if [ $PKG_ONLY = 0 ]; then
         "${MAKE[@]}" headers_install
     fi
     [ -f "$OUT/usr/include/asm/types.h" ] || die "UAPI headers incomplete (no asm/types.h)"
-    msg "Building $BRANCH: Image, dtbs and modules"
+    msg "Building $BRANCH${LOCALVER:+ ($LOCALVER)}: Image, dtbs and modules"
     "${MAKE[@]}" Image dtbs modules
 fi
 
