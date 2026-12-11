@@ -26,6 +26,7 @@ REPOS=(
   "$KXSHIK/device_xiaomi_vili.git|device/xiaomi/vili|calcite"
   "$KXSHIK/kernel_xiaomi_vili.git|kernel/xiaomi/vili|${KERNEL_BRANCH:-calcite}"
   "$KXSHIK/vendor_xiaomi_vili.git|vendor/xiaomi/vili|calcite"
+  "$KXSHIK/vendor_xiaomi_vili-firmware.git|vendor/xiaomi/vili-firmware|calcite"
 )
 
 KERNEL_PATH="kernel/xiaomi/vili"
