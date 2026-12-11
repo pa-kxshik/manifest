@@ -75,7 +75,20 @@ curl -fsSL https://raw.githubusercontent.com/pa-kxshik/manifest/calcite/clone_al
 
 # Update everything later (discards local changes in these repos)
 bash <(curl -fsSL https://raw.githubusercontent.com/pa-kxshik/manifest/calcite/update_all.sh)
+
+# Pick the kernel without the menu: calcite, or calcite-su (BakaSU root)
+curl -fsSL https://raw.githubusercontent.com/pa-kxshik/manifest/calcite/clone_all.sh | bash -s -- --no-clean -k calcite-su
+curl -fsSL https://raw.githubusercontent.com/pa-kxshik/manifest/calcite/update_all.sh | bash -s -- -k calcite
 ```
+
+Kernel branch: both scripts ask which kernel to use, `calcite` or
+`calcite-su` (with BakaSU root), or take it from `-k`/`--kernel`. Without a
+terminal (piped to `bash -s`) and without `-k`, `clone_all.sh` uses `calcite`
+and `update_all.sh` keeps the branch the kernel is already on. On `calcite-su`
+the BakaSU submodule is checked out, with full history (its version code is
+counted from its commits), at the commit the kernel branch pins; it moves when
+that pin is updated in the kernel repo. After switching branches, remove
+`out/target/product/vili/obj/KERNEL_OBJ` before building.
 
 Or download and run them locally:
 
@@ -84,8 +97,8 @@ for f in repos.sh clone_all.sh update_all.sh; do
     curl -fsSL https://raw.githubusercontent.com/pa-kxshik/manifest/calcite/$f -o $f
 done
 chmod +x clone_all.sh update_all.sh
-./clone_all.sh
-./update_all.sh
+./clone_all.sh                 # or ./clone_all.sh -k calcite-su
+./update_all.sh                # or ./update_all.sh -k calcite
 ```
 
 Note: `repo sync` resets AOSPA's own `vendor/qcom/opensource/thermal-hal`

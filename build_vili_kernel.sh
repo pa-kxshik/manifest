@@ -121,17 +121,37 @@ if [ $PKG_ONLY = 0 ] && [ -z "$BRANCH" ]; then
 fi
 
 # ------------------------------------------------------------- kernel source
+# Submodules (BakaSU on the -su branches) at the commit the branch pins, with
+# full history: BakaSU's version code is 30700 + its commit count, and its own
+# unshallow check misses submodules. A KernelSU dir left over from an -su
+# branch is removed on branches without submodules.
+sync_submodules() {
+    local sub
+    if [ -f "$KDIR/.gitmodules" ]; then
+        git -C "$KDIR" submodule sync --recursive
+        git -C "$KDIR" submodule update --init --recursive
+        for sub in $(git -C "$KDIR" config -f .gitmodules --get-regexp '\.path$' | awk '{print $2}'); do
+            if [ "$(git -C "$KDIR/$sub" rev-parse --is-shallow-repository)" = true ]; then
+                git -C "$KDIR/$sub" fetch --unshallow
+            fi
+            msg "$sub at $(git -C "$KDIR/$sub" rev-parse --short HEAD) ($(git -C "$KDIR/$sub" rev-list --count HEAD) commits)"
+        done
+    elif [ -d "$KDIR/KernelSU" ]; then
+        rm -rf "$KDIR/KernelSU"
+    fi
+}
+
 if [ $PKG_ONLY = 1 ]; then
     [ -f "$OUT/arch/arm64/boot/Image" ] || die "--package-only: no build in $OUT"
 elif [ ! -d "$KDIR/.git" ]; then
     msg "Cloning $KERNEL_REPO ($BRANCH)"
-    git clone --depth 1 --branch "$BRANCH" --recurse-submodules --shallow-submodules \
-        "$KERNEL_REPO" "$KDIR"
+    git clone --depth 1 --branch "$BRANCH" "$KERNEL_REPO" "$KDIR"
+    sync_submodules
 elif [ $SYNC = 1 ]; then
     msg "Updating kernel source to origin/$BRANCH"
     git -C "$KDIR" fetch --depth 1 origin "$BRANCH"
     git -C "$KDIR" checkout -q -B "$BRANCH" FETCH_HEAD
-    git -C "$KDIR" submodule update --init --recursive --depth 1
+    sync_submodules
 fi
 
 # ---------------------------------------------------------------- AnyKernel3
