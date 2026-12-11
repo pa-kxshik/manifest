@@ -2,7 +2,8 @@
 #
 # Standalone kernel build for the Xiaomi 11T Pro (vili), packaged as an
 # AnyKernel3 zip. Clones everything it needs: the kernel source (with
-# submodules, for the KernelSU branches), AOSP clang and AnyKernel3.
+# submodules: NoMount, and BakaSU on the -su branches), AOSP clang and
+# AnyKernel3.
 #
 # Usage: ./build_vili_kernel.sh [options]
 #   Without -b it lists the kernel repo's branches and asks which to build.
@@ -121,10 +122,10 @@ if [ $PKG_ONLY = 0 ] && [ -z "$BRANCH" ]; then
 fi
 
 # ------------------------------------------------------------- kernel source
-# Submodules (BakaSU on the -su branches) at the commit the branch pins, with
-# full history: BakaSU's version code is 30700 + its commit count, and its own
-# unshallow check misses submodules. A KernelSU dir left over from an -su
-# branch is removed on branches without submodules.
+# Submodules (NoMount, and BakaSU on the -su branches) at the commits the
+# branch pins, with full history: BakaSU's version code is 30700 + its commit
+# count, and its own unshallow check misses submodules. A KernelSU dir left
+# over from an -su branch is removed on branches that don't pin it.
 sync_submodules() {
     local sub
     if [ -f "$KDIR/.gitmodules" ]; then
@@ -136,7 +137,9 @@ sync_submodules() {
             fi
             msg "$sub at $(git -C "$KDIR/$sub" rev-parse --short HEAD) ($(git -C "$KDIR/$sub" rev-list --count HEAD) commits)"
         done
-    elif [ -d "$KDIR/KernelSU" ]; then
+    fi
+    if [ -d "$KDIR/KernelSU" ] &&
+       ! git -C "$KDIR" config -f .gitmodules submodule.KernelSU.path >/dev/null 2>&1; then
         rm -rf "$KDIR/KernelSU"
     fi
 }

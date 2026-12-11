@@ -68,10 +68,11 @@ choose_kernel_branch() {
 }
 
 # sync_kernel_submodules <kernel dir>
-# calcite-su carries BakaSU as a submodule, checked out at the commit the
-# kernel branch pins. It is cloned with full history: BakaSU's version code is
-# 30700 + its commit count, and its own unshallow check misses submodules.
-# calcite has no submodules, so a KernelSU directory left over is removed.
+# Both kernel branches carry NoMount as a submodule, and calcite-su also
+# BakaSU, checked out at the commits the branch pins. They are cloned with full
+# history: BakaSU's version code is 30700 + its commit count, and its own
+# unshallow check misses submodules. A KernelSU directory left over from
+# calcite-su is removed on a branch that doesn't pin it.
 sync_kernel_submodules() {
   local dir="$1" sub
   if [[ -f "$dir/.gitmodules" ]]; then
@@ -86,7 +87,8 @@ sync_kernel_submodules() {
       echo "[SUBMOD] $KERNEL_PATH/$sub at $(git -C "$dir/$sub" rev-parse --short HEAD)" \
         "($(git -C "$dir/$sub" rev-list --count HEAD) commits)"
     done
-  elif [[ -d "$dir/KernelSU" ]]; then
+  fi
+  if [[ -d "$dir/KernelSU" ]] && ! git -C "$dir" config -f .gitmodules submodule.KernelSU.path >/dev/null 2>&1; then
     echo "[CLEAN]  $KERNEL_PATH/KernelSU (not used on this branch)"
     rm -rf "$dir/KernelSU"
   fi
