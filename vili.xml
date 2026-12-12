@@ -16,6 +16,10 @@
     <remove-project name="AOSPA/android_hardware_qcom_thermal" />
     <project path="vendor/qcom/opensource/thermal-hal" name="android_hardware_qcom_thermal" remote="pa-kxshik" revision="calcite-legacy" />
 
+    <!-- Pentas: fork with ro.pentas.thermal_profiles so XiaomiParts keeps the thermal profile -->
+    <remove-project name="android_packages_apps_Pentas" />
+    <project path="packages/apps/Pentas" name="android_packages_apps_Pentas" remote="pa-kxshik" />
+
     <!-- Xiaomi HALs: sensors, IR, vibrator, IFAA, telephony stub -->
     <project path="hardware/xiaomi" name="AOSPA/android_hardware_xiaomi" remote="aospa" revision="calcite" />
 
