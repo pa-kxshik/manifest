@@ -29,6 +29,9 @@
     <project path="vendor/nxp/opensource/halimpl" name="AOSPA/android_vendor_nxp_opensource_halimpl" remote="aospa" revision="vauxite-SN100X-legacy" />
     <project path="vendor/nxp/opensource/hidlimpl" name="AOSPA/android_vendor_nxp_opensource_hidlimpl" remote="aospa" revision="vauxite-SN100X-legacy" />
 
+    <!-- Google WebView with arm64 and arm libraries (GMS ships arm64 only) -->
+    <project path="vendor/google/webview" name="android_vendor_google_webview" remote="pa-kxshik" clone-depth="1" />
+
     <!-- MIUI Camera -->
     <project path="vendor/xiaomi/camera" name="proprietary_vendor_xiaomi_camera" remote="pa-kxshik" clone-depth="1" />
 

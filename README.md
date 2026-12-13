@@ -12,13 +12,15 @@ and an inline kernel based on LineageOS/android_kernel_qcom_sm8350.
 | `hardware/qcom/display` | AOSPA/android_hardware_qcom_display | `calcite-888` |
 | `hardware/qcom/gps` | AOSPA/android_hardware_qcom_gps | `calcite-legacy-component` |
 | `hardware/qcom/media` | AOSPA/android_hardware_qcom_media | `calcite-888` |
-| `vendor/qcom/opensource/thermal-hal` | AOSPA/android_hardware_qcom_thermal | `calcite-legacy` |
+| `vendor/qcom/opensource/thermal-hal` | [pa-kxshik/android_hardware_qcom_thermal](https://github.com/pa-kxshik/android_hardware_qcom_thermal) | `calcite-legacy` |
 | `hardware/xiaomi` | AOSPA/android_hardware_xiaomi | `calcite` |
 | `vendor/nxp/opensource/halimpl` | AOSPA/android_vendor_nxp_opensource_halimpl | `vauxite-SN100X-legacy` |
 | `vendor/nxp/opensource/hidlimpl` | AOSPA/android_vendor_nxp_opensource_hidlimpl | `vauxite-SN100X-legacy` |
 | `vendor/xiaomi/camera` | [pa-kxshik/proprietary_vendor_xiaomi_camera](https://github.com/pa-kxshik/proprietary_vendor_xiaomi_camera) | `calcite` |
 | `vendor/sony/dolby` | [pa-kxshik/proprietary_vendor_sony_dolby](https://github.com/pa-kxshik/proprietary_vendor_sony_dolby) | `calcite` |
 | `packages/apps/LunarisDolby` | [pa-kxshik/android_packages_apps_LunarisDolby](https://github.com/pa-kxshik/android_packages_apps_LunarisDolby) | `calcite` |
+| `packages/apps/Pentas` | [pa-kxshik/android_packages_apps_Pentas](https://github.com/pa-kxshik/android_packages_apps_Pentas) | `calcite` |
+| `vendor/google/webview` | [pa-kxshik/android_vendor_google_webview](https://github.com/pa-kxshik/android_vendor_google_webview) | `calcite` |
 
 The Qualcomm HAL branches are AOSPA's own, as listed in
 `vendor/aospa/products/platforms/lahaina.xml`.

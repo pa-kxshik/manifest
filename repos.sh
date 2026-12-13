@@ -22,6 +22,10 @@ REPOS=(
   "$KXSHIK/proprietary_vendor_sony_dolby.git|vendor/sony/dolby|calcite"
   "$KXSHIK/android_packages_apps_LunarisDolby.git|packages/apps/LunarisDolby|calcite"
 
+  # Pentas fork and Google WebView (arm64 + arm)
+  "$KXSHIK/android_packages_apps_Pentas.git|packages/apps/Pentas|calcite"
+  "$KXSHIK/android_vendor_google_webview.git|vendor/google/webview|calcite"
+
   # Device, kernel and vendor
   "$KXSHIK/device_xiaomi_vili.git|device/xiaomi/vili|calcite"
   "$KXSHIK/kernel_xiaomi_vili.git|kernel/xiaomi/vili|${KERNEL_BRANCH:-calcite}"
